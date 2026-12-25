@@ -8,6 +8,7 @@ members = [
 exclude = [
     "firmware/stm32f411-foc",
     "firmware/m5dial-host",
+    "tools/cad-gen",
 ]
 
 [workspace.package]

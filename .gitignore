@@ -1,6 +1,7 @@
 /target
 firmware/stm32f411-foc/target
 firmware/m5dial-host/target
+tools/cad-gen/target
 **/*.rs.bk
 *.pdb
 .DS_Store
