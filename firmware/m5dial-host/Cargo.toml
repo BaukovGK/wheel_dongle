@@ -1,0 +1,60 @@
+[package]
+name = "m5dial-host"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = ["board-m5dial", "battery-2s"]
+# M5Stack M5Dial (ESP32-S3 StampS3: GC9A01 240x240, энкодер GPIO40/41/42, Power Hold GPIO46)
+board-m5dial = ["dep:embedded-graphics"]
+# Макетная плата WeAct Studio ESP32-S3-B (USB-C HID + UART + INA219 + кнопка BOOT GPIO0 без экрана)
+board-weact-s3b = []
+# Автономный режим отладки без STM32: генерирует тестовые оси для проверки USB-C HID и UI
+demo-sim = []
+# Конфигурация батареи для датчика INA219 (по умолчанию 2S Li-Ion)
+battery-1s = []
+battery-2s = []
+# Беспроводной Bluetooth LE джойстик (BLE HOGP: HID + Battery + PnP ID + SMP Bonding)
+ble-hid = [
+    "dep:esp-wifi",
+    "dep:esp-alloc",
+    "dep:trouble-host",
+    "dep:bt-hci",
+    "dep:embassy-futures",
+    "dep:rand_core",
+]
+
+[dependencies]
+wheel-protocol = { path = "../../crates/protocol" }
+wheel-host-core = { path = "../../crates/host-core" }
+embedded-hal = "1.0"
+embedded-io-async = "0.6"
+static_cell = "2.1"
+heapless = "0.8"
+
+esp-hal = { version = "=1.0.0-rc.0", features = ["esp32s3", "unstable"] }
+esp-hal-embassy = { version = "0.9", features = ["esp32s3"] }
+esp-backtrace = { version = "0.17", features = ["esp32s3", "println", "panic-handler"] }
+esp-println = { version = "0.15", default-features = false, features = ["esp32s3", "uart", "log-04", "critical-section"] }
+
+esp-wifi = { version = "0.15.0", optional = true, features = ["esp32s3", "ble", "esp-alloc", "log-04"] }
+esp-alloc = { version = "0.8.0", optional = true }
+trouble-host = { version = "0.2.4", optional = true, default-features = false, features = ["peripheral", "gatt", "derive", "default-packet-pool", "security", "log"] }
+bt-hci = { version = "0.3", optional = true }
+embassy-futures = { version = "0.1", optional = true }
+rand_core = { version = "0.6", optional = true }
+
+embassy-executor = { version = "0.7", features = ["task-arena-size-65536"] }
+embassy-time = "0.4"
+embassy-sync = "0.7"
+embassy-usb = "0.4"
+embedded-graphics = { version = "0.8", optional = true }
+log = "0.4"
+
+[profile.release]
+debug = 2
+lto = "thin"
+opt-level = "s"
+
+[profile.release.package.esp-wifi]
+opt-level = 3

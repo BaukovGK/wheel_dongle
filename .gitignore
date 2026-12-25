@@ -1,0 +1,8 @@
+/target
+firmware/stm32f411-foc/target
+firmware/m5dial-host/target
+**/*.rs.bk
+*.pdb
+.DS_Store
+.vscode/
+.idea/

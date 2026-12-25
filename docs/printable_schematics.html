@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>WheelDongle — Схемы с разводкой для печати (A4, 3 листа)</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #e5e7eb;
+      color: #0f172a;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .toolbar {
+      max-width: 281mm;
+      margin: 0 auto 14px auto;
+      padding: 10px 16px;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .toolbar button {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .toolbar button:hover { background: #1d4ed8; }
+    .sheet {
+      width: 281mm;
+      min-height: 193mm;
+      margin: 0 auto 18px auto;
+      padding: 6mm;
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sheet-frame {
+      border: 2px solid #0f172a;
+      padding: 4mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #0f172a;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+    .title-bar h1 {
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+    }
+    .title-bar .meta {
+      font-size: 11px;
+      font-family: Consolas, monospace;
+      color: #334155;
+    }
+    .stamp {
+      margin-top: 6px;
+      border-top: 1.5px solid #0f172a;
+      padding-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #334155;
+      font-family: Consolas, monospace;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 10px;
+      flex: 1;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.2px;
+    }
+    th, td {
+      border: 1px solid #64748b;
+      padding: 2.5px 5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    .mono { font-family: Consolas, monospace; font-weight: 600; }
+    .chk { text-align: center; font-size: 12px; width: 22px; }
+    .box {
+      border: 1px solid #334155;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+    }
+    .box h2 {
+      margin: 0 0 5px 0;
+      font-size: 12px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+    }
+    .checklist {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 10.5px;
+      line-height: 1.45;
+    }
+    .warn-strip {
+      background: #fef2f2;
+      border: 1.5px solid #dc2626;
+      color: #7f1d1d;
+      padding: 4px 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .no-print { display: none !important; }
+      .sheet {
+        width: 100%;
+        min-height: 190mm;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div>
+      <strong>WheelDongle Rev 1.0</strong> — 3 листа A4 (Альбом): 1) Разводка сигналов · 2) Силовая часть и тумблеры · 3) Netlist, BOM и чеклист пайки
+    </div>
+    <button onclick="window.print()">Печать / Сохранить PDF (A4)</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ЛИСТ 1: ПОЛНАЯ ПРИНЦИПИАЛЬНАЯ СХЕМА И РАЗВОДКА СИГНАЛОВ                -->
+  <!-- ===================================================================== -->
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="title-bar">
+        <h1>WHEEL DONGLE — ЛИСТ 1/3: ПРИНЦИПИАЛЬНАЯ СХЕМА РАЗВОДКИ СИГНАЛОВ</h1>
+        <div class="meta">STM32F411CEU6 BlackPill (HSE 8/25MHz) + 2×MS8313 + 2×AS5600 + CD74HC4067 + M5Dial (ESP32-S3)</div>
+      </div>
+
+      <svg viewBox="0 0 1120 670" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, Segoe UI, sans-serif">
+        <defs>
+          <pattern id="hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#cbd5e1" stroke-width="2" />
+          </pattern>
+        </defs>
+
+        <!-- Сетка-рамка координат -->
+        <rect x="2" y="2" width="1116" height="666" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+
+        <!-- ================== ЦЕНТР: WeAct STM32F411CEU6 BlackPill ================== -->
+        <!-- Вид сверху, USB-C наверху: Левый ряд B12..3V3 (20 пинов), Правый ряд 5V..VB (20 пинов) -->
+        <g id="blackpill">
+          <rect x="445" y="42" width="230" height="580" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5" />
+          <!-- USB-C коннектор сверху -->
+          <rect x="520" y="26" width="80" height="24" rx="5" fill="#e2e8f0" stroke="#0f172a" stroke-width="2" />
+          <text x="560" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">USB-C (CDC)</text>
+          <text x="560" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">WeAct BlackPill</text>
+          <text x="560" y="88" text-anchor="middle" font-size="11" fill="#334155">STM32F411CEU6 (Вид сверху)</text>
+
+          <!-- Встроенная W25Q64 Flash внутри платы -->
+          <rect x="502" y="260" width="116" height="74" rx="4" fill="url(#hatch)" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 2" />
+          <text x="560" y="284" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">W25Q64 (8 МБ)</text>
+          <text x="560" y="299" text-anchor="middle" font-size="9.5" fill="#475569">Напаяна на плате</text>
+          <text x="560" y="313" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">SPI1: PA4..PA7</text>
+          <text x="560" y="326" text-anchor="middle" font-size="9" fill="#b91c1c">НЕ ЗАНИМАТЬ!</text>
+
+          <!-- Кнопка KEY предупреждение -->
+          <rect x="502" y="390" width="116" height="44" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+          <text x="560" y="407" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Кнопка KEY = PA0</text>
+          <text x="560" y="421" text-anchor="middle" font-size="8.5" fill="#92400e">Не нажимать при V_BUS!</text>
+
+          <!-- SWD разъём снизу -->
+          <rect x="498" y="592" width="124" height="24" rx="3" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5" />
+          <text x="560" y="608" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">SWD: 3V3 DIO CLK GND</text>
+
+          <!-- ЛЕВЫЙ РЯД ПИНОВ (y = 104 + i*24, i = 0..19) -->
+          <!-- 0:B12, 1:B13, 2:B14, 3:B15, 4:A8, 5:A9, 6:A10, 7:A11, 8:A12, 9:A15, 10:B3, 11:B4, 12:B5, 13:B6, 14:B7, 15:B8, 16:B9, 17:5V, 18:G, 19:3V3 -->
+          <g font-size="10.5" font-weight="700">
+            <circle cx="445" cy="104" r="4" fill="#2563eb" /><text x="454" y="108" fill="#0f172a">B12</text>
+            <circle cx="445" cy="128" r="4" fill="#2563eb" /><text x="454" y="132" fill="#0f172a">B13</text>
+            <circle cx="445" cy="152" r="4" fill="#7c3aed" /><text x="454" y="156" fill="#0f172a">B14</text>
+            <circle cx="445" cy="176" r="4" fill="#0d9488" /><text x="454" y="180" fill="#0f172a">B15</text>
+            <circle cx="445" cy="200" r="4" fill="#2563eb" /><text x="454" y="204" fill="#0f172a">A8</text>
+            <circle cx="445" cy="224" r="4" fill="#2563eb" /><text x="454" y="228" fill="#0f172a">A9</text>
+            <circle cx="445" cy="248" r="4" fill="#2563eb" /><text x="454" y="252" fill="#0f172a">A10</text>
+            <circle cx="445" cy="272" r="4" fill="#94a3b8" /><text x="454" y="276" fill="#64748b">A11 (USB-)</text>
+            <circle cx="445" cy="296" r="4" fill="#94a3b8" /><text x="454" y="300" fill="#64748b">A12 (USB+)</text>
+            <circle cx="445" cy="320" r="4" fill="#0d9488" /><text x="454" y="324" fill="#0f172a">A15</text>
+            <circle cx="445" cy="344" r="4" fill="#0d9488" /><text x="454" y="348" fill="#0f172a">B3</text>
+            <circle cx="445" cy="368" r="4" fill="#7c3aed" /><text x="454" y="372" fill="#0f172a">B4</text>
+            <circle cx="445" cy="392" r="4" fill="#7c3aed" /><text x="454" y="396" fill="#0f172a">B5</text>
+            <circle cx="445" cy="416" r="4" fill="#16a34a" /><text x="454" y="420" fill="#0f172a">B6</text>
+            <circle cx="445" cy="440" r="4" fill="#16a34a" /><text x="454" y="444" fill="#0f172a">B7</text>
+            <circle cx="445" cy="464" r="4" fill="#0d9488" /><text x="454" y="468" fill="#0f172a">B8</text>
+            <circle cx="445" cy="488" r="4" fill="#15803d" /><text x="454" y="492" fill="#0f172a">B9</text>
+            <circle cx="445" cy="512" r="4" fill="#dc2626" /><text x="454" y="516" fill="#b91c1c">5V</text>
+            <circle cx="445" cy="536" r="4" fill="#0f172a" /><text x="454" y="540" fill="#0f172a">GND</text>
+            <circle cx="445" cy="560" r="4" fill="#ea580c" /><text x="454" y="564" fill="#c2410c">3.3V</text>
+          </g>
+
+          <!-- ПРАВЫЙ РЯД ПИНОВ (y = 104 + i*24, i = 0..19) -->
+          <!-- 0:5V, 1:G, 2:3V3, 3:B10, 4:B2, 5:B1, 6:B0, 7:A7, 8:A6, 9:A5, 10:A4, 11:A3, 12:A2, 13:A1, 14:A0, 15:R, 16:C15, 17:C14, 18:C13, 19:VB -->
+          <g font-size="10.5" font-weight="700" text-anchor="end">
+            <circle cx="675" cy="104" r="4" fill="#dc2626" /><text x="666" y="108" fill="#b91c1c">5V</text>
+            <circle cx="675" cy="128" r="4" fill="#0f172a" /><text x="666" y="132" fill="#0f172a">GND</text>
+            <circle cx="675" cy="152" r="4" fill="#ea580c" /><text x="666" y="156" fill="#c2410c">3.3V</text>
+            <circle cx="675" cy="176" r="4" fill="#15803d" /><text x="666" y="180" fill="#0f172a">B10</text>
+            <circle cx="675" cy="200" r="4" fill="#cbd5e1" /><text x="666" y="204" fill="#94a3b8">B2 (BOOT1)</text>
+            <circle cx="675" cy="224" r="4" fill="#7c3aed" /><text x="666" y="228" fill="#0f172a">B1</text>
+            <circle cx="675" cy="248" r="4" fill="#7c3aed" /><text x="666" y="252" fill="#0f172a">B0</text>
+            <circle cx="675" cy="272" r="4" fill="#b91c1c" /><text x="666" y="276" fill="#991b1b">A7 (FL)</text>
+            <circle cx="675" cy="296" r="4" fill="#b91c1c" /><text x="666" y="300" fill="#991b1b">A6 (FL)</text>
+            <circle cx="675" cy="320" r="4" fill="#b91c1c" /><text x="666" y="324" fill="#991b1b">A5 (FL)</text>
+            <circle cx="675" cy="344" r="4" fill="#b91c1c" /><text x="666" y="348" fill="#991b1b">A4 (FL)</text>
+            <circle cx="675" cy="368" r="4" fill="#d97706" /><text x="666" y="372" fill="#0f172a">A3</text>
+            <circle cx="675" cy="392" r="4" fill="#d97706" /><text x="666" y="396" fill="#0f172a">A2</text>
+            <circle cx="675" cy="416" r="4" fill="#0d9488" /><text x="666" y="420" fill="#0f172a">A1</text>
+            <circle cx="675" cy="440" r="4" fill="#dc2626" /><text x="666" y="444" fill="#0f172a">A0</text>
+            <circle cx="675" cy="464" r="4" fill="#cbd5e1" /><text x="666" y="468" fill="#94a3b8">NRST</text>
+            <circle cx="675" cy="488" r="4" fill="#cbd5e1" /><text x="666" y="492" fill="#94a3b8">C15 (LSE)</text>
+            <circle cx="675" cy="512" r="4" fill="#cbd5e1" /><text x="666" y="516" fill="#94a3b8">C14 (LSE)</text>
+            <circle cx="675" cy="536" r="4" fill="#64748b" /><text x="666" y="540" fill="#475569">C13 (LED)</text>
+            <circle cx="675" cy="560" r="4" fill="#cbd5e1" /><text x="666" y="564" fill="#94a3b8">VBAT</text>
+          </g>
+        </g>
+
+        <!-- ================== ЛЕВАЯ СТОРОНА ЛИСТА ================== -->
+
+        <!-- Блок 1: MS8313 #1 (Руль 2805 140KV) -->
+        <g id="ms1">
+          <rect x="24" y="46" width="235" height="175" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+          <text x="141" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Mini FOC MS8313 #1</text>
+          <text x="141" y="81" text-anchor="middle" font-size="10" fill="#1e40af">РУЛЬ: 2805 140KV (7 пар, lim 6.0В)</text>
+          <!-- Пины справа блока -->
+          <g font-size="10" font-weight="700" fill="#0f172a">
+            <text x="248" y="108" text-anchor="end">EN</text>
+            <text x="248" y="132" text-anchor="end">nFT</text>
+            <text x="248" y="156" text-anchor="end">IN1 (U)</text>
+            <text x="248" y="180" text-anchor="end">IN2 (V)</text>
+            <text x="248" y="204" text-anchor="end">IN3 (W)</text>
+          </g>
+          <!-- Силовые клеммы слева -->
+          <g font-size="9.5" fill="#1e293b">
+            <text x="34" y="108" font-weight="700" fill="#b91c1c">VCC ← +V_BUS (10–12В)</text>
+            <text x="34" y="126" font-weight="700">GND ← Силовая GND</text>
+            <text x="34" y="148">M1/M2/M3 → 2805 фазы</text>
+            <text x="34" y="168" fill="#64748b">nSP/nRT: не подключать</text>
+            <text x="34" y="184" fill="#b91c1c">3.3V OUT: НЕ НАГРУЖАТЬ!</text>
+          </g>
+          <!-- Трассы MS8313 #1 -> STM32 -->
+          <g fill="none" stroke="#2563eb" stroke-width="2">
+            <path d="M259,104 L441,104" />
+            <path d="M259,128 L441,128" />
+            <path d="M259,152 L318,152 L318,200 L441,200" />
+            <path d="M259,176 L308,176 L308,224 L441,224" />
+            <path d="M259,200 L298,200 L298,248 L441,248" />
+          </g>
+          <g font-size="9" fill="#1d4ed8" font-weight="700">
+            <text x="348" y="100">STEER_EN (PB12)</text>
+            <text x="348" y="124">STEER_nFT (PB13)</text>
+            <text x="348" y="196">TIM1_CH1 (PA8)</text>
+            <text x="348" y="220">TIM1_CH2 (PA9)</text>
+            <text x="348" y="244">TIM1_CH3 (PA10)</text>
+          </g>
+        </g>
+
+        <!-- Блок 2: CD74HC4067 (16 каналов тумблеров) -->
+        <g id="mux">
+          <rect x="24" y="248" width="235" height="178" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" />
+          <text x="141" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">CD74HC4067 (16 кан. MUX)</text>
+          <text x="141" y="283" text-anchor="middle" font-size="9.5" fill="#115e59">C0..C3: 3-поз | C4..C7: 2-поз | C8..C15: резерв</text>
+          <g font-size="10" font-weight="700" fill="#0f172a">
+            <text x="248" y="306" text-anchor="end">S3</text>
+            <text x="248" y="324" text-anchor="end">S0</text>
+            <text x="248" y="348" text-anchor="end">S1</text>
+            <text x="248" y="372" text-anchor="end">S2</text>
+            <text x="248" y="396" text-anchor="end">SIG</text>
+          </g>
+          <g font-size="9.5" fill="#134e4a">
+            <text x="34" y="306" font-weight="700" fill="#c2410c">VCC ← 3.3V</text>
+            <text x="34" y="324" font-weight="700">GND ← Сигн. GND</text>
+            <text x="34" y="342" font-weight="700">EN  → GND (всегда вкл.)</text>
+            <text x="34" y="366">Схемы обвязки тумблеров:</text>
+            <text x="34" y="382" font-weight="700">см. Лист 2/3</text>
+          </g>
+          <!-- Трассы MUX -> STM32 -->
+          <g fill="none" stroke="#0d9488" stroke-width="1.8">
+            <!-- S3 -> PB15 (y=176) -->
+            <path d="M259,302 L286,302 L286,176 L441,176" />
+            <!-- S0 -> PA15 (y=320) -->
+            <path d="M259,320 L441,320" />
+            <!-- S1 -> PB3 (y=344) -->
+            <path d="M259,344 L441,344" />
+            <!-- S2 -> PB8 (y=464) -->
+            <path d="M259,368 L280,368 L280,464 L441,464" />
+          </g>
+          <!-- Метка SIG -> PA1 (на правой стороне STM32) -->
+          <path d="M259,392 L322,392" fill="none" stroke="#0d9488" stroke-width="2" />
+          <rect x="322" y="383" width="90" height="18" rx="3" fill="#ccfbf1" stroke="#0f766e" />
+          <text x="367" y="396" text-anchor="middle" font-size="9.5" font-weight="700" fill="#134e4a">NET: MUX_SIG</text>
+
+          <g font-size="9" fill="#0f766e" font-weight="700">
+            <text x="350" y="172">MUX_S3 (PB15)</text>
+            <text x="350" y="316">MUX_S0 (PA15)</text>
+            <text x="350" y="340">MUX_S1 (PB3)</text>
+            <text x="350" y="460">MUX_S2 (PB8)</text>
+          </g>
+        </g>
+
+        <!-- Блок 3: AS5600 #1 (Руль, I2C1) -->
+        <g id="as1">
+          <rect x="24" y="454" width="235" height="168" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2" />
+          <text x="141" y="474" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">AS5600 #1 — Энкодер РУЛЯ</text>
+          <text x="141" y="489" text-anchor="middle" font-size="9.5" fill="#166534">I2C1 (0x36, 400 кГц, DMA1 CH0/1)</text>
+          <g font-size="10" font-weight="700" fill="#0f172a">
+            <text x="248" y="516" text-anchor="end">SCL</text>
+            <text x="248" y="544" text-anchor="end">SDA</text>
+          </g>
+          <g font-size="9.5" fill="#14532d">
+            <text x="34" y="516" font-weight="700" fill="#c2410c">VCC ← 3.3V (от BlackPill)</text>
+            <text x="34" y="534" font-weight="700">GND ← Сигн. GND</text>
+            <text x="34" y="552">DIR → GND (любой)</text>
+            <text x="34" y="574" font-weight="700">R1, R2 = 2.2 кОм к 3.3V</text>
+            <text x="34" y="592">Магнит диам. зазор 0.5–1.5 мм</text>
+          </g>
+          <!-- Подтяжки R1/R2 -->
+          <rect x="292" y="498" width="44" height="14" rx="2" fill="#ffffff" stroke="#15803d" stroke-width="1.2" />
+          <text x="314" y="508" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">R1 2.2к</text>
+          <line x1="314" y1="498" x2="314" y2="486" stroke="#ea580c" stroke-width="1.5" />
+          <text x="314" y="482" text-anchor="middle" font-size="8.5" font-weight="700" fill="#c2410c">+3.3V</text>
+
+          <rect x="348" y="526" width="44" height="14" rx="2" fill="#ffffff" stroke="#15803d" stroke-width="1.2" />
+          <text x="370" y="536" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">R2 2.2к</text>
+          <line x1="370" y1="526" x2="370" y2="514" stroke="#ea580c" stroke-width="1.5" />
+          <text x="370" y="510" text-anchor="middle" font-size="8.5" font-weight="700" fill="#c2410c">+3.3V</text>
+
+          <!-- Трассы AS5600 #1 -> I2C1 (PB6 y=416, PB7 y=440) -->
+          <g fill="none" stroke="#16a34a" stroke-width="2">
+            <path d="M259,512 L314,512 L314,416 L441,416" />
+            <path d="M259,540 L370,540 L370,440 L441,440" />
+          </g>
+          <g font-size="9" fill="#15803d" font-weight="700">
+            <text x="380" y="412">I2C1_SCL (PB6)</text>
+            <text x="380" y="436">I2C1_SDA (PB7)</text>
+          </g>
+        </g>
+
+        <!-- Метки на левой стороне для кросс-связей к правому борту -->
+        <path d="M441,152 L398,152" fill="none" stroke="#7c3aed" stroke-width="2" />
+        <rect x="326" y="143" width="74" height="17" rx="3" fill="#f3e8ff" stroke="#7c3aed" />
+        <text x="363" y="155" text-anchor="middle" font-size="8.5" font-weight="700" fill="#581c87">THR_nFT</text>
+
+        <path d="M441,368 L398,368" fill="none" stroke="#7c3aed" stroke-width="2" />
+        <rect x="322" y="359" width="78" height="17" rx="3" fill="#f3e8ff" stroke="#7c3aed" />
+        <text x="361" y="371" text-anchor="middle" font-size="8.5" font-weight="700" fill="#581c87">THR_IN1</text>
+
+        <path d="M441,392 L416,392" fill="none" stroke="#7c3aed" stroke-width="2" />
+        <rect x="415" y="383" width="24" height="17" rx="2" fill="none" />
+        <rect x="322" y="359" width="78" height="17" rx="3" fill="#f3e8ff" stroke="#7c3aed" />
+        <text x="361" y="371" text-anchor="middle" font-size="8.5" font-weight="700" fill="#581c87">THR_IN1</text>
+
+        <!-- Скорректированный компактный бейдж для PB5 -> THR_IN2 и PB9 -> I2C2_SDA -->
+        <rect x="292" y="479" width="90" height="17" rx="3" fill="#dcfce7" stroke="#15803d" />
+        <text x="337" y="491" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">NET: I2C2_SDA</text>
+        <line x1="382" y1="488" x2="441" y2="488" stroke="#15803d" stroke-width="2" />
+
+        <!-- PB5 (y=392) метка чуть правее, чтобы не перекрывать MUX_SIG -->
+        <line x1="416" y1="392" x2="441" y2="392" stroke="#7c3aed" stroke-width="2" />
+        <text x="438" y="385" text-anchor="end" font-size="8.5" font-weight="700" fill="#6b21a8">THR_IN2→</text>
+
+        <!-- ================== ПРАВАЯ СТОРОНА ЛИСТА ================== -->
+
+        <!-- Блок 4: AS5600 #2 (Курок, I2C2) -->
+        <g id="as2">
+          <rect x="855" y="46" width="240" height="145" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2" />
+          <text x="975" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">AS5600 #2 — Энкодер КУРКА</text>
+          <text x="975" y="81" text-anchor="middle" font-size="9.5" fill="#166534">I2C2 (0x36, 400 кГц, DMA1 CH2/7)</text>
+          <g font-size="10" font-weight="700" fill="#0f172a">
+            <text x="866" y="108">SCL</text>
+            <text x="866" y="134">SDA</text>
+          </g>
+          <g font-size="9.5" fill="#14532d">
+            <text x="920" y="108" font-weight="700" fill="#c2410c">VCC ← 3.3V</text>
+            <text x="920" y="126" font-weight="700">GND ← Сигн. GND</text>
+            <text x="920" y="144">DIR → GND</text>
+            <text x="866" y="166" font-weight="700">R3, R4 = 2.2 кОм к +3.3V</text>
+          </g>
+          <!-- Трасса SCL -> PB10 (y=176) -->
+          <path d="M679,176 L760,176 L760,104 L855,104" fill="none" stroke="#15803d" stroke-width="2" />
+          <text x="720" y="172" font-size="9" font-weight="700" fill="#15803d">I2C2_SCL (PB10)</text>
+          <!-- Бейдж SDA -> PB9 -->
+          <line x1="795" y1="130" x2="855" y2="130" stroke="#15803d" stroke-width="2" />
+          <rect x="700" y="121" width="95" height="17" rx="3" fill="#dcfce7" stroke="#15803d" />
+          <text x="747" y="133" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">NET: I2C2_SDA (PB9)</text>
+        </g>
+
+        <!-- Блок 5: MS8313 #2 (Курок 2204 260KV) -->
+        <g id="ms2">
+          <rect x="855" y="206" width="240" height="162" rx="6" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" />
+          <text x="975" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Mini FOC MS8313 #2</text>
+          <text x="975" y="241" text-anchor="middle" font-size="10" fill="#6b21a8">КУРОК: 2204 260KV (7 пар, lim 3.8В)</text>
+          <g font-size="10" font-weight="700" fill="#0f172a">
+            <text x="866" y="264">EN</text>
+            <text x="866" y="286">IN3 (W)</text>
+            <text x="866" y="308">IN1 (U)</text>
+            <text x="866" y="330">IN2 (V)</text>
+            <text x="866" y="352">nFT</text>
+          </g>
+          <g font-size="9.2" fill="#3b0764">
+            <text x="935" y="264" font-weight="700" fill="#b91c1c">VCC ← +V_BUS</text>
+            <text x="935" y="282" font-weight="700">GND ← Сил. GND</text>
+            <text x="935" y="302">M1..M3 → 2204</text>
+            <text x="935" y="322" fill="#64748b">TIM3 +180° фаза</text>
+            <text x="935" y="340" fill="#b91c1c">3.3V OUT: пусто</text>
+          </g>
+          <!-- Прямые трассы PB1 -> EN, PB0 -> IN3 -->
+          <path d="M679,224 L782,224 L782,260 L855,260" fill="none" stroke="#7c3aed" stroke-width="2" />
+          <path d="M679,248 L770,248 L770,282 L855,282" fill="none" stroke="#7c3aed" stroke-width="2" />
+          <text x="690" y="220" font-size="9" font-weight="700" fill="#6b21a8">THR_EN (PB1)</text>
+          <text x="690" y="244" font-size="9" font-weight="700" fill="#6b21a8">TIM3_CH3 (PB0)</text>
+          <!-- Net-бейджи к левому борту STM32 (PB4, PB5, PB14) -->
+          <rect x="742" y="295" width="102" height="16" rx="3" fill="#f3e8ff" stroke="#7c3aed" />
+          <text x="793" y="306" text-anchor="middle" font-size="8.5" font-weight="700" fill="#581c87">THR_IN1 (PB4)</text>
+          <line x1="844" y1="303" x2="855" y2="303" stroke="#7c3aed" stroke-width="2" />
+
+          <rect x="742" y="317" width="102" height="16" rx="3" fill="#f3e8ff" stroke="#7c3aed" />
+          <text x="793" y="328" text-anchor="middle" font-size="8.5" font-weight="700" fill="#581c87">THR_IN2 (PB5)</text>
+          <line x1="844" y1="325" x2="855" y2="325" stroke="#7c3aed" stroke-width="2" />
+
+          <rect x="742" y="339" width="102" height="16" rx="3" fill="#f3e8ff" stroke="#7c3aed" />
+          <text x="793" y="350" text-anchor="middle" font-size="8.5" font-weight="700" fill="#581c87">THR_nFT (PB14)</text>
+          <line x1="844" y1="347" x2="855" y2="347" stroke="#7c3aed" stroke-width="2" />
+        </g>
+
+        <!-- Блок 6: M5Dial (ESP32-S3) / WeAct ESP32-S3-B -->
+        <g id="m5dial">
+          <rect x="855" y="384" width="240" height="156" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+          <text x="975" y="404" text-anchor="middle" font-size="12" font-weight="700" fill="#78350f">M5Dial (ESP32-S3) / S3-B</text>
+          <text x="975" y="419" text-anchor="middle" font-size="9.5" fill="#92400e">USB-C HID (18 Б) + GC9A01 + FT3267</text>
+
+          <g font-size="9.5" font-weight="700" fill="#0f172a">
+            <text x="866" y="442">Port B: G2 (TX)</text>
+            <text x="866" y="466">Port B: G1 (RX)</text>
+            <text x="866" y="486" fill="#334155">Port B: GND ↔ GND</text>
+            <text x="866" y="508" fill="#15803d">Port A: G13(SDA) / G15(SCL)</text>
+            <text x="866" y="524" fill="#15803d">→ INA219 (0x40), см. Лист 2/3</text>
+          </g>
+
+          <!-- Защитные резисторы R5, R6 (150 Ом) на UART 1 Мбит/с -->
+          <path d="M679,368 L742,368 L742,438 L764,438" fill="none" stroke="#d97706" stroke-width="2" />
+          <rect x="764" y="431" width="48" height="14" rx="2" fill="#ffffff" stroke="#d97706" stroke-width="1.3" />
+          <text x="788" y="441" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400e">R5 150Ω</text>
+          <line x1="812" y1="438" x2="855" y2="438" stroke="#d97706" stroke-width="2" />
+
+          <path d="M679,392 L730,392 L730,462 L764,462" fill="none" stroke="#d97706" stroke-width="2" />
+          <rect x="764" y="455" width="48" height="14" rx="2" fill="#ffffff" stroke="#d97706" stroke-width="1.3" />
+          <text x="788" y="465" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400e">R6 150Ω</text>
+          <line x1="812" y1="462" x2="855" y2="462" stroke="#d97706" stroke-width="2" />
+
+          <text x="684" y="364" font-size="8.5" font-weight="700" fill="#b45309">USART2_RX (PA3)</text>
+          <text x="684" y="388" font-size="8.5" font-weight="700" fill="#b45309">USART2_TX (PA2)</text>
+        </g>
+
+        <!-- Блок 7: Входы АЦП PA1 (MUX_SIG) и PA0 (Делитель V_BUS) -->
+        <g id="adc_nets">
+          <line x1="679" y1="416" x2="716" y2="416" stroke="#0d9488" stroke-width="2" />
+          <rect x="716" y="407" width="110" height="18" rx="3" fill="#ccfbf1" stroke="#0f766e" />
+          <text x="771" y="420" text-anchor="middle" font-size="9" font-weight="700" fill="#134e4a">NET: MUX_SIG (PA1)</text>
+
+          <path d="M679,440 L708,440 L708,582 L855,582" fill="none" stroke="#dc2626" stroke-width="2" />
+          <rect x="855" y="552" width="240" height="70" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+          <text x="975" y="571" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Делитель V_BUS → PA0</text>
+          <text x="975" y="588" text-anchor="middle" font-size="9.5" fill="#7f1d1d">V_BUS → R7 (100 кОм) → PA0</text>
+          <text x="975" y="603" text-anchor="middle" font-size="9.5" fill="#7f1d1d">PA0 → R8 (10 кОм) ∥ C3 (100 нФ) → GND</text>
+          <text x="975" y="616" text-anchor="middle" font-size="8.5" fill="#475569">При 12.0 В на V_BUS → 1.09 В на PA0</text>
+        </g>
+
+        <!-- Легенда цветов -->
+        <g transform="translate(24, 636)" font-size="9.5" font-weight="600" fill="#334155">
+          <rect x="0" y="0" width="10" height="10" fill="#2563eb" /><text x="15" y="9">TIM1 Руль 2805</text>
+          <rect x="130" y="0" width="10" height="10" fill="#7c3aed" /><text x="145" y="9">TIM3 Курок 2204</text>
+          <rect x="270" y="0" width="10" height="10" fill="#16a34a" /><text x="285" y="9">I2C1/I2C2 AS5600</text>
+          <rect x="420" y="0" width="10" height="10" fill="#0d9488" /><text x="435" y="9">CD74HC4067 MUX</text>
+          <rect x="560" y="0" width="10" height="10" fill="#d97706" /><text x="575" y="9">UART2 1 Мбит/с</text>
+          <rect x="695" y="0" width="10" height="10" fill="#dc2626" /><text x="710" y="9">Питание / V_BUS</text>
+          <rect x="835" y="0" width="10" height="10" fill="#b91c1c" /><text x="850" y="9">PA4..PA7 заняты W25Q64 Flash</text>
+        </g>
+      </svg>
+
+      <div class="stamp">
+        <span>Проект: WheelDongle (Rust Embassy + esp-hal)</span>
+        <span>Лист 1 из 3 — Сигнальная схема и распиновка</span>
+        <span>Формат: A4 Альбом · Печать 100%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ЛИСТ 2: СИЛОВАЯ ЧАСТЬ (2S + INA219 + BOOST/TVS + BUCK) И ТУМБЛЕРЫ     -->
+  <!-- ===================================================================== -->
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="title-bar">
+        <h1>WHEEL DONGLE — ЛИСТ 2/3: СИЛОВАЯ ЧАСТЬ (2S Li-Ion), ЗАЩИТА BOOST И ОБВЯЗКА ТУМБЛЕРОВ</h1>
+        <div class="meta">ПАРАЛЛЕЛЬНЫЙ TVS SMBJ15A + 470–1000 мкФ · INA219 (VCC = 3.3В!) · CD74HC4067 3-ПОЗ / 2-ПОЗ</div>
+      </div>
+
+      <svg viewBox="0 0 1120 670" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, Segoe UI, sans-serif">
+        <!-- =================== ВЕРХНЯЯ ПОЛОВИНА: СИЛОВАЯ СХЕМА =================== -->
+        <rect x="8" y="8" width="1104" height="360" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+        <text x="22" y="28" font-size="12" font-weight="700" fill="#0f172a">А. СИЛОВАЯ СХЕМА ПИТАНИЯ И ЗАЩИТЫ (ЗЕМЛЯ «ЗВЕЗДОЙ»)</text>
+
+        <!-- 2S Li-Ion -->
+        <rect x="24" y="68" width="128" height="92" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="2" />
+        <text x="88" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">2S Li-Ion</text>
+        <text x="88" y="109" text-anchor="middle" font-size="10" fill="#854d0e">2×18650 (6.0–8.4В)</text>
+        <text x="88" y="126" text-anchor="middle" font-size="9.5" fill="#854d0e">+ BMS 2S 10A</text>
+        <text x="142" y="88" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">(+)</text>
+        <text x="142" y="148" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">(−)</text>
+
+        <!-- Выключатель + Предохранитель 5А -->
+        <line x1="152" y1="84" x2="184" y2="84" stroke="#dc2626" stroke-width="3" />
+        <circle cx="184" cy="84" r="3" fill="#dc2626" />
+        <line x1="184" y1="84" x2="212" y2="70" stroke="#dc2626" stroke-width="2.5" />
+        <circle cx="216" cy="84" r="3" fill="#dc2626" />
+        <text x="200" y="62" text-anchor="middle" font-size="9.5" font-weight="700">SW_PWR</text>
+
+        <line x1="216" y1="84" x2="240" y2="84" stroke="#dc2626" stroke-width="3" />
+        <rect x="240" y="75" width="44" height="18" rx="3" fill="#fff1f2" stroke="#dc2626" stroke-width="1.8" />
+        <line x1="240" y1="84" x2="284" y2="84" stroke="#dc2626" stroke-width="1.5" />
+        <text x="262" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">F1 5A</text>
+        <line x1="284" y1="84" x2="318" y2="84" stroke="#dc2626" stroke-width="3" />
+
+        <!-- INA219 -->
+        <rect x="318" y="48" width="154" height="124" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+        <text x="395" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#064e3b">INA219 (0x40)</text>
+        <text x="395" y="83" text-anchor="middle" font-size="9.5" fill="#065f46">Шунт R100 = 0.1 Ом (до 3.2А)</text>
+        <text x="326" y="102" font-size="10" font-weight="700" fill="#dc2626">VIN+</text>
+        <text x="464" y="102" text-anchor="end" font-size="10" font-weight="700" fill="#dc2626">VIN−</text>
+        <rect x="328" y="114" width="134" height="22" rx="3" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3" />
+        <text x="395" y="129" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">VCC логики = 3.3В! НЕ 5В!</text>
+        <text x="395" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">SDA/SCL → M5Dial Port A (G13/G15)</text>
+        <text x="395" y="165" text-anchor="middle" font-size="9" fill="#334155">GND → Сигнальная GND</text>
+
+        <!-- Разветвление после INA219 VIN- -->
+        <line x1="472" y1="84" x2="516" y2="84" stroke="#dc2626" stroke-width="3" />
+        <circle cx="516" cy="84" r="4.5" fill="#dc2626" />
+
+        <!-- ВЕТКА 1 (ВЕРХ): BOOST DC-DC 10-12В -->
+        <line x1="516" y1="84" x2="554" y2="84" stroke="#dc2626" stroke-width="3" />
+        <rect x="554" y="54" width="144" height="62" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="2" />
+        <text x="626" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">Boost DC-DC</text>
+        <text x="626" y="92" text-anchor="middle" font-size="10" fill="#7f1d1d">Выставить 11.5–12.0 В</text>
+        <text x="626" y="106" text-anchor="middle" font-size="9" fill="#475569">(мин. 3А, напр. XL6009/MT3608)</text>
+
+        <!-- Шина +V_BUS (10-12В) + ПАРАЛЛЕЛЬНАЯ защита (C1 + TVS + C2) -->
+        <line x1="698" y1="84" x2="942" y2="84" stroke="#dc2626" stroke-width="3.2" />
+        <text x="815" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">+V_BUS (11.5–12.0 В) — ПРОВОД 18–20 AWG</text>
+
+        <!-- C1: Электролит 470-1000 мкФ ПАРАЛЛЕЛЬНО -->
+        <circle cx="745" cy="84" r="3.5" fill="#dc2626" />
+        <line x1="745" y1="84" x2="745" y2="112" stroke="#dc2626" stroke-width="2" />
+        <line x1="731" y1="112" x2="759" y2="112" stroke="#0f172a" stroke-width="2.5" />
+        <path d="M731,123 Q745,117 759,123" fill="none" stroke="#0f172a" stroke-width="2.5" />
+        <line x1="745" y1="121" x2="745" y2="334" stroke="#0f172a" stroke-width="2" />
+        <circle cx="745" cy="334" r="3.5" fill="#0f172a" />
+        <text x="728" y="106" font-size="11" font-weight="700" fill="#dc2626">+</text>
+        <text x="766" y="114" font-size="9.5" font-weight="700" fill="#0f172a">C1</text>
+        <text x="766" y="126" font-size="9" fill="#334155">470–1000 мкФ</text>
+        <text x="766" y="137" font-size="9" fill="#334155">25–35В LowESR</text>
+
+        <!-- D1: TVS-диод SMBJ15A ПАРАЛЛЕЛЬНО (катод/полоска ВВЕРХ!) -->
+        <circle cx="858" cy="84" r="3.5" fill="#dc2626" />
+        <line x1="858" y1="84" x2="858" y2="108" stroke="#dc2626" stroke-width="2" />
+        <!-- Катодная черта TVS (вверх к +V_BUS) -->
+        <path d="M845,112 L848,108 L868,108 L871,104" fill="none" stroke="#b91c1c" stroke-width="2.5" />
+        <!-- Треугольник диода (остриём ВВЕРХ к +V_BUS!) -->
+        <polygon points="858,109 847,127 869,127" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" />
+        <line x1="858" y1="127" x2="858" y2="334" stroke="#0f172a" stroke-width="2" />
+        <circle cx="858" cy="334" r="3.5" fill="#0f172a" />
+        <text x="876" y="110" font-size="9.5" font-weight="700" fill="#b91c1c">D1: TVS 15В (SMBJ15A)</text>
+        <text x="876" y="122" font-size="8.8" font-weight="700" fill="#b91c1c">Полоска (катод) ВВЕРХ!</text>
+        <text x="876" y="134" font-size="8.5" fill="#475569">(для SMBJ15CA любой стороной)</text>
+
+        <!-- Нагрузки V_BUS справа -->
+        <rect x="942" y="48" width="154" height="106" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" />
+        <text x="1019" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Нагрузка V_BUS</text>
+        <text x="952" y="88" font-size="9.5" font-weight="700">1) MS8313 #1 VCC</text>
+        <text x="952" y="106" font-size="9.5" font-weight="700">2) MS8313 #2 VCC</text>
+        <text x="952" y="124" font-size="9.5" font-weight="700" fill="#b91c1c">3) Делитель 100к → PA0</text>
+        <text x="952" y="142" font-size="8.8" fill="#475569">GND → Силовая звезда</text>
+
+        <!-- ВЕТКА 2 (НИЗ): BUCK DC-DC 5В -> ЭЛЕКТРОНИКА + 3.3В -->
+        <line x1="516" y1="84" x2="516" y2="232" stroke="#dc2626" stroke-width="2.5" />
+        <line x1="516" y1="232" x2="554" y2="232" stroke="#dc2626" stroke-width="2.5" />
+        <rect x="554" y="200" width="144" height="64" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+        <text x="626" y="222" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">Buck DC-DC → 5.0В</text>
+        <text x="626" y="238" text-anchor="middle" font-size="9.5" fill="#c2410c">Стабилизированный 2А</text>
+        <text x="626" y="252" text-anchor="middle" font-size="8.8" fill="#475569">(MP1584 / TPS563200)</text>
+
+        <!-- Шина +5В -->
+        <line x1="698" y1="232" x2="942" y2="232" stroke="#ea580c" stroke-width="2.8" />
+        <text x="815" y="223" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c">+5.0 В СТАБ. (Электроника)</text>
+
+        <rect x="942" y="190" width="154" height="122" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+        <text x="1019" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">Питание 5В и 3.3В</text>
+        <text x="952" y="227" font-size="9.5" font-weight="700">• BlackPill 5V → LDO 3.3V</text>
+        <text x="952" y="243" font-size="9.5" font-weight="700">• M5Dial (5V / DC-IN)</text>
+        <line x1="950" y1="252" x2="1088" y2="252" stroke="#fdba74" stroke-width="1" />
+        <text x="952" y="266" font-size="9.2" font-weight="700" fill="#c2410c">С шины 3.3V питать:</text>
+        <text x="952" y="280" font-size="8.8">AS5600 #1, #2 · CD74HC4067</text>
+        <text x="952" y="294" font-size="8.8">INA219 VCC · R1..R4 · тумбл.</text>
+
+        <!-- ОБЩАЯ ШИНА ЗЕМЛИ (STAR GROUND) -->
+        <line x1="152" y1="144" x2="176" y2="144" stroke="#0f172a" stroke-width="3" />
+        <line x1="176" y1="144" x2="176" y2="334" stroke="#0f172a" stroke-width="3" />
+        <line x1="176" y1="334" x2="1019" y2="334" stroke="#0f172a" stroke-width="3.2" />
+        <line x1="626" y1="116" x2="626" y2="174" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4 2" />
+        <line x1="626" y1="264" x2="626" y2="334" stroke="#0f172a" stroke-width="2" />
+        <circle cx="626" cy="334" r="4" fill="#0f172a" />
+        <circle cx="516" cy="334" r="6" fill="#0f172a" />
+        <text x="516" y="354" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">★ ТОЧКА ЗВЕЗДЫ GND (силовая + сигнальная земля сводятся здесь)</text>
+
+        <!-- =================== НИЖНЯЯ ПОЛОВИНА: ТУМБЛЕРЫ И ДЕЛИТЕЛЬ V_BUS =================== -->
+
+        <!-- Блок Б1: 3-позиционный тумблер ON-OFF-ON (1 канал CD74HC4067) -->
+        <g transform="translate(8, 382)">
+          <rect x="0" y="0" width="410" height="278" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+          <text x="14" y="22" font-size="11.5" font-weight="700" fill="#0f766e">Б. 3-ПОЗИЦИОННЫЙ ТУМБЛЕР ON-OFF-ON (C0..C3)</text>
+          <text x="14" y="37" font-size="9.5" fill="#475569">Занимает всего 1 канал CD74HC4067! Повторить для SW1..SW4:</text>
+
+          <!-- Шина 3.3V сверху -->
+          <line x1="36" y1="62" x2="368" y2="62" stroke="#ea580c" stroke-width="2.5" />
+          <text x="40" y="56" font-size="10" font-weight="700" fill="#c2410c">+3.3V</text>
+
+          <!-- Верхний резистор 10 кОм -->
+          <line x1="150" y1="62" x2="150" y2="86" stroke="#0f172a" stroke-width="2" />
+          <rect x="138" y="86" width="24" height="44" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+          <text x="170" y="112" font-size="10" font-weight="700">10 кОм</text>
+          <line x1="150" y1="130" x2="150" y2="150" stroke="#0f172a" stroke-width="2" />
+
+          <!-- Узел COM -> Cx -->
+          <circle cx="150" cy="150" r="4.5" fill="#0d9488" />
+          <line x1="40" y1="150" x2="255" y2="150" stroke="#0d9488" stroke-width="2.5" />
+          <rect x="18" y="138" width="84" height="24" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
+          <text x="60" y="154" text-anchor="middle" font-size="10" font-weight="700" fill="#134e4a">Cx (MUX)</text>
+
+          <!-- Нижний резистор 10 кОм -->
+          <line x1="150" y1="150" x2="150" y2="170" stroke="#0f172a" stroke-width="2" />
+          <rect x="138" y="170" width="24" height="44" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+          <text x="170" y="196" font-size="10" font-weight="700">10 кОм</text>
+          <line x1="150" y1="214" x2="150" y2="236" stroke="#0f172a" stroke-width="2" />
+
+          <!-- Тумблер ON-OFF-ON справа -->
+          <rect x="255" y="96" width="120" height="108" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 2" />
+          <text x="315" y="112" text-anchor="middle" font-size="9.5" font-weight="700">SPDT ON-OFF-ON</text>
+          <circle cx="272" cy="150" r="4" fill="#0d9488" /><text x="278" y="144" font-size="9" font-weight="700">COM</text>
+          <circle cx="342" cy="126" r="4" fill="#ea580c" /><text x="352" y="130" font-size="9" font-weight="700">H</text>
+          <circle cx="342" cy="176" r="4" fill="#0f172a" /><text x="352" y="180" font-size="9" font-weight="700">L</text>
+          <line x1="276" y1="150" x2="334" y2="150" stroke="#0f172a" stroke-width="2.5" />
+          <!-- H к +3.3V, L к GND -->
+          <path d="M342,122 L342,62" fill="none" stroke="#ea580c" stroke-width="2" />
+          <path d="M342,180 L342,236" fill="none" stroke="#0f172a" stroke-width="2" />
+
+          <!-- Шина GND снизу -->
+          <line x1="36" y1="236" x2="368" y2="236" stroke="#0f172a" stroke-width="2.5" />
+          <text x="40" y="252" font-size="10" font-weight="700">GND</text>
+          <text x="220" y="256" text-anchor="middle" font-size="9" font-weight="700" fill="#134e4a">H: 3.3В (+32767) | M: 1.65В (0) | L: 0В (−32767)</text>
+        </g>
+
+        <!-- Блок Б2: 2-позиционный тумблер и Потенциометр -->
+        <g transform="translate(432, 382)">
+          <rect x="0" y="0" width="330" height="278" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+          <text x="14" y="22" font-size="11.5" font-weight="700" fill="#0f766e">В. 2-ПОЗ. ТУМБЛЕР (C4..C7) И ПОТЕНЦИОМЕТР</text>
+
+          <!-- Верхняя половина: 2-pos -->
+          <text x="14" y="46" font-size="10" font-weight="700" fill="#0f172a">2-позиционный тумблер / кнопка:</text>
+          <line x1="24" y1="68" x2="120" y2="68" stroke="#ea580c" stroke-width="2" />
+          <text x="24" y="62" font-size="9.5" font-weight="700" fill="#c2410c">+3.3V</text>
+          <line x1="120" y1="68" x2="146" y2="58" stroke="#0f172a" stroke-width="2.5" />
+          <circle cx="150" cy="68" r="3.5" fill="#0d9488" />
+          <line x1="150" y1="68" x2="230" y2="68" stroke="#0d9488" stroke-width="2.5" />
+          <rect x="230" y="57" width="82" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e" />
+          <text x="271" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="#134e4a">C4..C7 (MUX)</text>
+          <line x1="186" y1="68" x2="186" y2="86" stroke="#0f172a" stroke-width="1.8" />
+          <rect x="176" y="86" width="20" height="34" fill="#ffffff" stroke="#0f172a" stroke-width="1.6" />
+          <text x="204" y="106" font-size="9.5" font-weight="700">10 кОм</text>
+          <line x1="186" y1="120" x2="186" y2="134" stroke="#0f172a" stroke-width="1.8" />
+          <line x1="172" y1="134" x2="200" y2="134" stroke="#0f172a" stroke-width="2.5" />
+          <text x="206" y="138" font-size="9.5" font-weight="700">GND</text>
+
+          <!-- Разделитель -->
+          <line x1="12" y1="154" x2="318" y2="154" stroke="#cbd5e1" stroke-width="1" />
+
+          <!-- Нижняя половина: Потенциометр -->
+          <text x="14" y="176" font-size="10" font-weight="700" fill="#0f172a">Потенциометр 10 кОм (AnalogPot, C8..C15):</text>
+          <line x1="40" y1="196" x2="110" y2="196" stroke="#ea580c" stroke-width="2" />
+          <text x="40" y="191" font-size="9.5" font-weight="700" fill="#c2410c">+3.3V</text>
+          <rect x="110" y="188" width="76" height="18" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+          <text x="148" y="201" text-anchor="middle" font-size="9" font-weight="700">10 кОм лин.</text>
+          <line x1="186" y1="196" x2="260" y2="196" stroke="#0f172a" stroke-width="2" />
+          <text x="266" y="200" font-size="9.5" font-weight="700">GND</text>
+          <line x1="148" y1="206" x2="148" y2="242" stroke="#0d9488" stroke-width="2.2" />
+          <line x1="148" y1="242" x2="210" y2="242" stroke="#0d9488" stroke-width="2.2" />
+          <rect x="210" y="231" width="98" height="22" rx="4" fill="#ccfbf1" stroke="#0f766e" />
+          <text x="259" y="246" text-anchor="middle" font-size="9.5" font-weight="700" fill="#134e4a">C8..C15 (MUX)</text>
+        </g>
+
+        <!-- Блок Б3: Делитель напряжения V_BUS -> PA0 -->
+        <g transform="translate(776, 382)">
+          <rect x="0" y="0" width="336" height="278" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" />
+          <text x="14" y="22" font-size="11.5" font-weight="700" fill="#b91c1c">Г. ДЕЛИТЕЛЬ НАПРЯЖЕНИЯ V_BUS → PA0</text>
+          <text x="14" y="38" font-size="9.2" fill="#475569">Для компенсации SVPWM (коэф. 11.0x, до 36 В):</text>
+
+          <line x1="115" y1="58" x2="115" y2="78" stroke="#dc2626" stroke-width="2.5" />
+          <text x="115" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">+V_BUS (10–12 В)</text>
+          <rect x="103" y="78" width="24" height="46" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+          <text x="135" y="104" font-size="10" font-weight="700">R7 = 100 кОм (1%)</text>
+          <line x1="115" y1="124" x2="115" y2="148" stroke="#0f172a" stroke-width="2" />
+
+          <circle cx="115" cy="148" r="4.5" fill="#dc2626" />
+          <line x1="115" y1="148" x2="232" y2="148" stroke="#dc2626" stroke-width="2.5" />
+          <rect x="232" y="136" width="88" height="24" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+          <text x="276" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">STM32 PA0</text>
+
+          <!-- R8 10 кОм -->
+          <line x1="115" y1="148" x2="115" y2="168" stroke="#0f172a" stroke-width="2" />
+          <rect x="103" y="168" width="24" height="46" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+          <text x="18" y="194" font-size="10" font-weight="700">R8 = 10 кОм</text>
+          <line x1="115" y1="214" x2="115" y2="238" stroke="#0f172a" stroke-width="2" />
+
+          <!-- C3 100 нФ параллельно R8 -->
+          <circle cx="186" cy="148" r="3.5" fill="#0f172a" />
+          <line x1="186" y1="148" x2="186" y2="184" stroke="#0f172a" stroke-width="1.8" />
+          <line x1="173" y1="184" x2="199" y2="184" stroke="#0f172a" stroke-width="2.4" />
+          <line x1="173" y1="193" x2="199" y2="193" stroke="#0f172a" stroke-width="2.4" />
+          <line x1="186" y1="193" x2="186" y2="238" stroke="#0f172a" stroke-width="1.8" />
+          <text x="205" y="192" font-size="9.5" font-weight="700">C3 100 нФ</text>
+
+          <!-- GND -->
+          <line x1="80" y1="238" x2="220" y2="238" stroke="#0f172a" stroke-width="2.5" />
+          <text x="150" y="256" text-anchor="middle" font-size="9.5" font-weight="700">Сигнальная GND (при 12.0 В → 1.09 В на PA0)</text>
+        </g>
+      </svg>
+
+      <div class="stamp">
+        <span>Проект: WheelDongle (Rust Embassy + esp-hal)</span>
+        <span>Лист 2 из 3 — Силовая часть, защита Boost и схемы тумблеров</span>
+        <span>ВНИМАНИЕ: D1 (SMBJ15A) и C1 ставятся ПАРАЛЛЕЛЬНО V_BUS!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ЛИСТ 3: ТАБЛИЦА ЦЕПЕЙ (NETLIST), BOM И ЧЕКЛИСТ ПРОЗВОНКИ              -->
+  <!-- ===================================================================== -->
+  <section class="sheet">
+    <div class="sheet-frame">
+      <div class="title-bar">
+        <h1>WHEEL DONGLE — ЛИСТ 3/3: МОНТАЖНАЯ ТАБЛИЦА (NETLIST), BOM И ЧЕКЛИСТ ПРОВЕРКИ</h1>
+        <div class="meta">Ставьте отметки ✓ карандашом по мере пайки каждого соединения</div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Левая колонка: Полный Netlist с чекбоксами -->
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th class="chk">✓</th>
+                <th>Цепь / Узел</th>
+                <th>Откуда</th>
+                <th>Куда</th>
+                <th>Примечание</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="chk">☐</td><td class="mono">STEER_PWM</td><td class="mono">STM PA8, PA9, PA10</td><td class="mono">MS8313 #1 IN1, IN2, IN3</td><td>TIM1 25 кГц (2805 140KV)</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">STEER_CTL</td><td class="mono">STM PB12 / PB13</td><td class="mono">MS8313 #1 EN / nFT</td><td>nSP, nRT, 3.3V OUT не трогать</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">THROT_PWM</td><td class="mono">STM PB4, PB5, PB0</td><td class="mono">MS8313 #2 IN1, IN2, IN3</td><td>TIM3 25 кГц (+180°, 2204)</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">THROT_CTL</td><td class="mono">STM PB1 / PB14</td><td class="mono">MS8313 #2 EN / nFT</td><td>PA4..PA7 заняты W25Q64!</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">I2C1_AS5600</td><td class="mono">STM PB6(SCL), PB7(SDA)</td><td class="mono">AS5600 #1 SCL, SDA</td><td>R1, R2 = 2.2 кОм к +3.3В</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">I2C2_AS5600</td><td class="mono">STM PB10(SCL), PB9(SDA)</td><td class="mono">AS5600 #2 SCL, SDA</td><td>R3, R4 = 2.2 кОм к +3.3В</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">AS5600_PWR</td><td class="mono">BlackPill 3.3V / GND</td><td class="mono">AS5600 #1, #2 VCC/GND/DIR</td><td>DIR → GND; магнит 0.5–1.5 мм</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">MUX_ADDR</td><td class="mono">STM PA15, PB3, PB8, PB15</td><td class="mono">CD74HC4067 S0, S1, S2, S3</td><td>EN → GND, VCC → 3.3V</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">MUX_SIG</td><td class="mono">CD74HC4067 SIG</td><td class="mono">STM PA1 (ADC1_IN1)</td><td>C0..C3: 3-поз; C4..C7: 2-поз</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">VBUS_SENSE</td><td class="mono">+V_BUS (выход Boost)</td><td class="mono">R7 100к → PA0 → R8 10к∥C3</td><td>C3 = 100 нФ на GND</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">UART_TX_RX</td><td class="mono">STM PA2 (TX)</td><td class="mono">M5Dial Port B G1 (жёлт.)</td><td>Через R5 = 150 Ом (1 Мбит/с)</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">UART_RX_TX</td><td class="mono">STM PA3 (RX)</td><td class="mono">M5Dial Port B G2 (бел.)</td><td>Через R6 = 150 Ом + общий GND</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">INA219_I2C</td><td class="mono">M5Dial Port A G13/G15</td><td class="mono">INA219 SDA / SCL (0x40)</td><td><strong>INA219 VCC строго 3.3В!</strong></td></tr>
+              <tr><td class="chk">☐</td><td class="mono">INA219_PWR</td><td class="mono">2S (+) → SW → F1 5A</td><td class="mono">INA219 VIN+ → VIN−</td><td>С VIN− идут Boost и Buck</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">BOOST_VBUS</td><td class="mono">Boost OUT (+) 11.5–12В</td><td class="mono">MS8313 #1, #2 VCC</td><td><strong>∥ C1 470–1000мкФ + ∥ D1 SMBJ15A</strong></td></tr>
+              <tr><td class="chk">☐</td><td class="mono">BUCK_5V</td><td class="mono">Buck OUT (+) 5.0В</td><td class="mono">BlackPill 5V + M5Dial</td><td>Выставить 5.00 В ДО пайки!</td></tr>
+              <tr><td class="chk">☐</td><td class="mono">STAR_GND</td><td class="mono">2S (−), Boost, MS8313</td><td class="mono">Общая точка ★ → логика</td><td>18–20 AWG силовая, 26 AWG сигн.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Правая колонка: BOM + Чеклист проверки мультиметром -->
+        <div>
+          <div class="box">
+            <h2>Спецификация пассивных деталей (BOM)</h2>
+            <table>
+              <thead>
+                <tr><th>Поз.</th><th>Номинал</th><th>Кол.</th><th>Назначение</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">R1–R4</td><td>2.2 кОм (0.25 Вт)</td><td>4</td><td>Подтяжка I2C1, I2C2 (AS5600)</td></tr>
+                <tr><td class="mono">R5, R6</td><td>100–220 Ом (150Ω)</td><td>2</td><td>Защита линий UART2 1 Мбит/с</td></tr>
+                <tr><td class="mono">R7 / R8</td><td>100 кОм / 10 кОм 1%</td><td>1+1</td><td>Делитель V_BUS → PA0 (11x)</td></tr>
+                <tr><td class="mono">R_SW</td><td>10 кОм (0.25 Вт)</td><td>12</td><td>4×3-поз (8 шт) + 4×2-поз (4 шт)</td></tr>
+                <tr><td class="mono">C1</td><td>470–1000 мкФ 25–35В</td><td>1–2</td><td>LowESR параллельно V_BUS</td></tr>
+                <tr><td class="mono">C2, C3</td><td>100 нФ (керамика)</td><td>2</td><td>Фильтр V_BUS и PA0 АЦП</td></tr>
+                <tr><td class="mono">D1</td><td>SMBJ15A / P6KE15A</td><td>1</td><td>TVS 15В ∥ V_BUS (катод вверх!)</td></tr>
+                <tr><td class="mono">F1</td><td>Предохранитель 5 А</td><td>1</td><td>Защита 2S Li-Ion на входе</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box">
+            <h2>Чеклист прозвонки ДО подачи питания</h2>
+            <ol class="checklist">
+              <li><strong>КЗ по шинам:</strong> прозвонить <span class="mono">V_BUS–GND</span>, <span class="mono">5V–GND</span>, <span class="mono">3.3V–GND</span> — нет короткого замыкания.</li>
+              <li><strong>Полярность D1 и C1:</strong> полоска (катод) <span class="mono">SMBJ15A</span> и <span class="mono">(+)</span> электролита строго к <span class="mono">+V_BUS</span> (параллельно шине!).</li>
+              <li><strong>Настройка DC-DC на холостом ходу:</strong> отключив платы, выставить Boost = <strong>11.5–12.0 В</strong> и Buck = <strong>5.00 В</strong>.</li>
+              <li><strong>Проверка INA219 VCC:</strong> убедиться, что на <span class="mono">VCC</span> модуля INA219 ровно <strong>3.3 В</strong> (не 5 В с Grove Port A!).</li>
+              <li><strong>Проверка PA0:</strong> при 12.0 В на <span class="mono">V_BUS</span> напряжение на <span class="mono">PA0</span> должно быть ~<strong>1.09 В</strong> (кнопку KEY не жать).</li>
+              <li><strong>Первый пуск STM32:</strong> подключить USB-C BlackPill → в консоли <span class="mono">status</span> (проверить магниты AS5600, <span class="mono">V_BUS</span>, Flash W25Q64), <span class="mono">aux</span> (тумблеры), затем <span class="mono">cal s</span>, <span class="mono">cal t</span>, <span class="mono">save</span>.</li>
+            </ol>
+            <div class="warn-strip">
+              ⚠ Не подключайте одновременно внешний БП 12В и USB без проверки общей земли; при отладке на столе безопаснее питать силовую часть от 2S Li-Ion.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stamp">
+        <span>Проект: WheelDongle (Rust Embassy + esp-hal)</span>
+        <span>Лист 3 из 3 — Монтажная таблица, BOM и чеклист прозвонки</span>
+        <span>Прошивки: stm32f411-foc · m5dial-host</span>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
